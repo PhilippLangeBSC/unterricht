@@ -3,26 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verkäufer 2026 – Unterrichtsmaterialien</title>
+<title>Verkäufer 2026</title>
 <link rel="stylesheet" href="../style.css">
-<style>:root { --accent: var(--vk); }</style>
+<style>
+:root { --accent: #c2622d; }
+.pw-box { background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--accent); border-radius: 14px; padding: 24px; max-width: 420px; }
+.pw-box input[type=password] { width: 100%; font-size: 1.05rem; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fafaf8; }
+.pw-box input[type=password]:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.pw-merken { display: flex; align-items: center; gap: 8px; margin: 14px 0; color: var(--muted); font-size: .95rem; }
+.pw-box button { width: 100%; font-size: 1.05rem; font-weight: 600; padding: 12px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; }
+.pw-box button:disabled { opacity: .7; cursor: wait; }
+.pw-fehler { color: #b3261e; margin: 12px 0 0; font-weight: 600; }
+.pw-laden { color: var(--muted); }
+[hidden] { display: none !important; }
+</style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <a class="back" href="../">← Alle Klassen</a>
-    <div class="eyebrow">Ausbildung</div>
+    <div class="eyebrow">Geschützter Bereich</div>
     <h1>Verkäufer 2026</h1>
-    <p>Wähle ein Thema und öffne das Material.</p>
+    <p>Bitte gib das Passwort deiner Klasse ein.</p>
   </header>
-  <main id="themen"></main>
+  <p id="sc-laden" class="pw-laden">Wird geladen …</p>
+  <form id="sc-form" class="pw-box" hidden>
+    <input id="sc-pw" type="password" placeholder="Passwort" autocomplete="current-password" required>
+    <label class="pw-merken"><input id="sc-merken" type="checkbox" checked> Passwort auf diesem Gerät merken</label>
+    <button id="sc-btn" type="submit">Öffnen</button>
+    <p id="sc-fehler" class="pw-fehler" hidden>Falsches Passwort – bitte nochmal versuchen.</p>
+  </form>
 </div>
-<script>
-// Materialien dieser Klasse. Beispiel für einen Eintrag:
-// { thema: "Thema", dateien: [ { titel: "Quiz", info: "kurze Beschreibung", datei: "quiz.html" } ] },
-window.THEMEN = [
-];
-</script>
-<script src="../app.js"></script>
+<script src="../schutz.js"></script>
+<script>initSchutz({"staticryptEncryptedMsgUniqueVariableName":"a476becad2d3fc7f6dcb3cf8f999452e422c53769d5e547f4f292f808b2df41207f9e0cb53ef6ed24189bf983af4d50d3ebdc53cc7881454b1a22792b5bb9108c848c3a42a5e9681486c575a77b89d41a2059f744bc9c596038af855ce9173f8d3d267d7ead8a962e7eef2211a562f5e4fca29d70725858699a704f209c51a97af7a1ddf017db37ae560a4435b2a4177a5898b1e30101834074325791345cf857d45c1a060493236acd344d1ac211801180a158d650c69cc9d009fe938d5a122ac804a61712f8e73e5541f93be9c12024fb4512e735c2dcad41cc85d3df654f4aa4192ab31ec3adc4881f1c01451b772900f992ade1d3e6147e6cdd3e41ab32315093b76c6852050d7f269afd74152ec96f669e61fa713c119f20a29d2a588b818ece76119076c228cd9b1cfbe5fb0e2946dbf587712a8e653ded59e317cea8733ab46ab2716998d4cf9c398739efefe9b99593866873e323db837a4141f60c6fa6323003aa5c45b17db5014e32c36d24ae2f498107ad413d1864b5835a8b5a5debced4fef9dfa82459a922003efcb7a9e9c0be80497968755ede4b069328f4972b01a498bf7573aef8f81bbc59195686a2522e1fdaab8e58c370b2e33b00fd3a442843c8bec7717cb2cb269ee295acc4c79f5b5049dd523bc1080cf0dc9b1e09c17446a844aeecfb8c682aced7f0cdc234266dbd645cb0771dfd398e6636b766b249517a6b491947c956109c0b2a0bb42e3298ee14532d6cdb3abde8fc1d428db58d12b4b7d3d4d909083d5265532e5d6db72070be05319e750c279070beb64d89df8c0ba03fe2686ed3ec6fcf4920dbe7ec5e4fe53067fc488bbfbc324fe5559c9aef623aa96c3d418e4cb203bb771f72d55e5f602702c085627abd9a22d24f531695ee534f17fc2fc601f066532a134083df20b088fe79584a9d42d170c4fc205f65cbd76290dbe2913488fb08a2d558e21e9906dd840664a3d949296f7214c2cbe76f4c5e1279e93fe1f164422199000f47bab0f12c5773501ff6ae2f24292b15a713e791d3f01c1ab299e8e60386d3190a122c1a01e8b13c10215e116d7872f6ccf32a2f7965de62e012108675908a660adb23a73cbd48e74d0f6d1d174a90ad6cd8ce7f6d49363289a6a6a8d61fc7fdd59738132fe17b886e6aad51c101d6bd8feb63d00fa52baa248fd4d6e198efccf44f56a652398191681ec314fba","isRememberEnabled":true,"rememberDurationInDays":0,"staticryptSaltUniqueVariableName":"1c57e04d81732f609176584da7bfd822"});</script>
 </body>
 </html>
