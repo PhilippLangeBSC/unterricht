@@ -56,3 +56,12 @@ header.top p { margin: 0; color: var(--muted); font-size: 1.05rem; }
   padding: 28px; text-align: center; color: var(--muted);
 }
 footer { margin-top: 48px; color: var(--muted); font-size: .85rem; text-align: center; }
+
+.tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 0 18px; padding-bottom: 4px; }
+.tab {
+  flex: 0 0 auto; font: inherit; font-weight: 600; font-size: .98rem;
+  padding: 10px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card); color: var(--text);
+}
+.tab:hover { border-color: var(--accent); }
+.tab.aktiv { background: var(--accent); border-color: var(--accent); color: #fff; }
